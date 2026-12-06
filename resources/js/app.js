@@ -93,6 +93,14 @@ document.addEventListener('click', async (event) => {
 
         // Меняем состояние кнопки
         button.dataset.favorite = isFavorite ? 'false' : 'true';
+        // Если удаляем товар со страницы избранного — убираем его карточку
+        if (isFavorite) {
+            const favoriteCard = button.closest('[data-favorite-card]');
+
+            if (favoriteCard) {
+                favoriteCard.remove();
+            }
+        }
         // Обновляем счетчик избранного
         // Обновляем счетчик избранного
         let favoriteCount = document.getElementById('favorite-count');

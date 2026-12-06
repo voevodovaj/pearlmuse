@@ -28,4 +28,13 @@ class FavoriteController extends Controller
 
         return response()->json(['success' => true]);
     }
+
+    public function getIndex()
+    {
+        $favorites = Favorite::where('user_id', Auth::id())
+            ->with('product')
+            ->get();
+
+        return view('favorites', compact('favorites'));
+    }
 }

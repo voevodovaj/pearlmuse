@@ -20,6 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::get('product_price/{product_price}/del', [Controllers\ProductController::class, 'getDelPrice']);
     Route::get('add_product_to_favorite/{product}', [Controllers\FavoriteController::class, 'addProductToFavorite']);
     Route::get('remove_product_from_favorite/{product}', [Controllers\FavoriteController::class, 'removeProductFromFavorite']);
+    Route::get('favorites', [Controllers\FavoriteController::class, 'getIndex'])->name('favorites.index');
 });
 
 require __DIR__ . '/auth.php';
