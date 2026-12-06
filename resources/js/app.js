@@ -51,7 +51,7 @@ if (loginContainer && registerContainer && showRegister && showLogin) {
     });
 }
 document.addEventListener('click', async (event) => {
-    const button = event.target.closest('[data-add-url]');
+    const button = event.target.closest('[data-add-url]:not(.count-link)');
 
     if (!button) return;
 
@@ -101,7 +101,6 @@ document.addEventListener('click', async (event) => {
                 favoriteCard.remove();
             }
         }
-        // Обновляем счетчик избранного
         // Обновляем счетчик избранного
         let favoriteCount = document.getElementById('favorite-count');
 
