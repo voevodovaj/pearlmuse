@@ -93,6 +93,29 @@ document.addEventListener('click', async (event) => {
 
         // Меняем состояние кнопки
         button.dataset.favorite = isFavorite ? 'false' : 'true';
+        // Обновляем счетчик избранного
+        // Обновляем счетчик избранного
+        let favoriteCount = document.getElementById('favorite-count');
+
+        if (favoriteCount) {
+            let count = Number(favoriteCount.textContent);
+            count += isFavorite ? -1 : 1;
+
+            if (count === 0) {
+                favoriteCount.remove();
+            } else {
+                favoriteCount.textContent = count;
+            }
+        } else if (!isFavorite) {
+            const favoriteLink = document.querySelector('.count-link[aria-label="Favorite"]');
+
+            favoriteCount = document.createElement('span');
+            favoriteCount.id = 'favorite-count';
+            favoriteCount.className = 'basket-count';
+            favoriteCount.textContent = '1';
+
+            favoriteLink.appendChild(favoriteCount);
+        }
         const wishlistLabel = button.querySelector('.wishlist-label');
 
         if (wishlistLabel) {

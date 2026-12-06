@@ -4,6 +4,8 @@ namespace App\Providers\Composers;
 
 use Illuminate\Support\Facades\App;
 use Illuminate\Contracts\View\View;
+use App\Models\Favorite;
+use Illuminate\Support\Facades\Auth;
 
 class UriComposer
 {
@@ -20,6 +22,14 @@ class UriComposer
                 $cookie_count += (int) $cookie_value_arr[1];
             }
         }
-        $view->with('cookie_count', $cookie_count);
+        $favorite_count = 0;
+
+        if (Auth::check()) {
+            $favorite_count = Favorite::where('user_id', Auth::id())->count();
+        }
+        $view->with([
+            'cookie_count' => $cookie_count,
+            'favoriteCount' => $favorite_count
+        ]);
     }
 }
