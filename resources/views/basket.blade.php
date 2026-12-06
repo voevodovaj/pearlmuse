@@ -115,7 +115,10 @@
                             Full Name
                         </label>
                         <input type="text" name="username" id="username" placeholder="Full Name"
-                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" />
+                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('username') }}">
+                        @error('username')
+                        <div class="text-red-700">{{$message}}</div>
+                        @enderror
                     </div>
 
                     <div>
@@ -123,15 +126,21 @@
                             Phone Number
                         </label>
                         <input type="text" name="phone" id="phone" placeholder="Enter your phone number"
-                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" />
+                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('phone') }}">
+                        @error('phone')
+                        <div class="text-red-700">{{$message}}</div>
+                        @enderror
                     </div>
 
                     <div>
                         <label for="email" class="block mb-2">
                             Email Address
                         </label>
-                        <input type="email" name="email" id="email" placeholder="Enter your email"
-                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" />
+                        <input type="text" name="email" id="email" placeholder="Enter your email"
+                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('email') }}">
+                        @error('email')
+                        <div class="text-red-700">{{$message}}</div>
+                        @enderror
                     </div>
 
                 </div>
@@ -150,6 +159,9 @@
                             <option value="belarus">Belarus</option>
                             <option value="russia">Russia</option>
                         </select>
+                        @error('country')
+                        <div class="text-red-700">{{$message}}</div>
+                        @enderror
                     </div>
 
 
@@ -159,7 +171,10 @@
                             City
                         </label>
                         <input type="text" name="city" id="city" placeholder="Enter city"
-                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" />
+                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('city') }}">
+                        @error('city')
+                        <div class="text-red-700">{{$message}}</div>
+                        @enderror
                     </div>
 
                     <div>
@@ -168,7 +183,10 @@
                         </label>
 
                         <input type="text" name="address" id="address" placeholder="Enter address"
-                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" />
+                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('address') }}">
+                        @error('address')
+                        <div class="text-red-700">{{$message}}</div>
+                        @enderror
                     </div>
 
 
@@ -178,7 +196,10 @@
                         </label>
 
                         <input type="text" name="post_code" id="post_code" placeholder="Post Code"
-                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" />
+                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('post_code') }}">
+                        @error('post_code')
+                        <div class="text-red-700">{{$message}}</div>
+                        @enderror
                     </div>
 
                 </div>

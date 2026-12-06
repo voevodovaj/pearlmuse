@@ -28,7 +28,13 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $redirectTo = $request->input('redirect_to');
+
+        if ($redirectTo && str_starts_with($redirectTo, '/') && !str_starts_with($redirectTo, '//')) {
+            return redirect($redirectTo);
+        }
+
+        return redirect()->intended(route('dashboard', absolute: false));;
     }
 
     /**

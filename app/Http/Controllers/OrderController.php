@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\OrderRequest;
 
 class OrderController extends Controller
 {
-    public function postIndex(Request $request)
+    public function postIndex(OrderRequest $request)
     {
         $user_id = Auth::user()?->id;
         $numericKeysCookies = [];

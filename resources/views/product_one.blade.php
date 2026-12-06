@@ -96,7 +96,7 @@
 
               <div>
                 <label class="flex text-gray-700 rounded-md px-3 py-2 my-3  hover:bg-indigo-300 cursor-pointer ">
-                  <input type="radio" required name="price" value="{{$price->id}}" data-price="{{$price->price}}" @if($loop->first) checked @endif>
+                  <input type="radio" required name="price" value="{{$price->id}}" data-price="{{$price->price}}" class="accent-[#a8844d] hover:accent-[#a8844d]" @if($loop->first) checked @endif>
                   <i class="pl-2">{{$price->type_description}}</i>
                 </label>
 
@@ -138,17 +138,37 @@
               Add to Cart
             </button>
 
-            <button
-              class="catalog-card-button-icon">
+            @php
+            $my_product = null;
 
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="size-6">
+            if (auth()->check()) {
+            $my_product = App\Models\Favorite::where('user_id', auth()->id())
+            ->where('product_id', $product->id)
+            ->first();
+            }
+            @endphp
+
+            <button
+              type="button"
+              data-authenticated="{{ auth()->check() ? 'true' : 'false' }}"
+              data-add-url="{{ asset('add_product_to_favorite/'.$product->id) }}"
+              data-remove-url="{{ asset('remove_product_from_favorite/'.$product->id) }}"
+              data-favorite="{{ $my_product ? 'true' : 'false' }}"
+              class="catalog-card-button-icon {{ $my_product ? 'text-[#a8844d]' : '' }}"
+              aria-label="Add to favorites">
+
+              <svg xmlns="http://www.w3.org/2000/svg"
+                fill="{{ $my_product ? 'currentColor' : 'none' }}"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
               </svg>
 
-              Wishlist
-            </button>
+              <span class="wishlist-label">Add to Wishlist</span> </button>
 
           </div>
 

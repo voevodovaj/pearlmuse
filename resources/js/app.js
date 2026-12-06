@@ -50,3 +50,67 @@ if (loginContainer && registerContainer && showRegister && showLogin) {
         loginContainer.classList.remove('hidden');
     });
 }
+document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-add-url]');
+
+    if (!button) return;
+
+    event.preventDefault();
+
+    // Для гостей открываем форму авторизации
+    if (button.dataset.authenticated === 'false') {
+        const redirectInput = document.getElementById('login-redirect-to');
+
+        if (redirectInput) {
+            redirectInput.value = window.location.pathname + window.location.search + window.location.hash;
+        }
+
+        if (authModal) {
+            authModal.classList.remove('hidden');
+            authModal.classList.add('flex');
+        }
+        return;
+    }
+
+    const isFavorite = button.dataset.favorite === 'true';
+
+    const url = isFavorite
+        ? button.dataset.removeUrl
+        : button.dataset.addUrl;
+
+    try {
+        const response = await fetch(url, {
+            headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            credentials: 'same-origin'
+        });
+
+        if (!response.ok) {
+            throw new Error('Favorite request failed');
+        }
+
+        // Меняем состояние кнопки
+        button.dataset.favorite = isFavorite ? 'false' : 'true';
+        const wishlistLabel = button.querySelector('.wishlist-label');
+
+        if (wishlistLabel) {
+            wishlistLabel.textContent = isFavorite
+                ? 'Add to Wishlist'
+                : 'Remove from Wishlist';
+        }
+
+        // Меняем цвет сердечка
+        button.classList.toggle('text-[#a8844d]', !isFavorite);
+        button.classList.toggle('text-white', isFavorite);
+        button.classList.toggle('hover:text-[#a8844d]', isFavorite);
+
+        // Меняем заливку SVG
+        const heart = button.querySelector('svg');
+        heart.setAttribute('fill', isFavorite ? 'none' : 'currentColor');
+
+    } catch (error) {
+        console.error('Error updating favorites:', error);
+    }
+});

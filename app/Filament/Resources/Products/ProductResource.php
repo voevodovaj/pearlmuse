@@ -31,32 +31,31 @@ class ProductResource extends Resource
     public static function form(Schema $schema): Schema
     {
 
-    $catalogs=Catalog::query()->orderBy('name')->pluck('name', 'id')->toArray();
+        $catalogs = Catalog::query()->orderBy('name')->pluck('name', 'id')->toArray();
 
         return $schema->schema([
 
-TextInput::make('name'),
-TextInput::make('price')->numeric()->step(0.01)->label('Price, $'),
-TextInput::make('status')->required(),
-FileUpload::make('picture'),
-Textarea::make('small_description')->columnSpanFull(),
-RichEditor::make('description')->columnSpanFull(),
-Select::make('catalog_id')->label('Каталог')
-    ->options([
-      $catalogs
-    ])->required(),
+            TextInput::make('name'),
+            TextInput::make('price')->numeric()->step(0.01)->label('Price, $'),
+            TextInput::make('status')->required(),
+            FileUpload::make('picture'),
+            Textarea::make('small_description')->columnSpanFull(),
+            RichEditor::make('description')->columnSpanFull(),
+            Select::make('catalog_id')->label('Каталог')
+                ->options([
+                    $catalogs
+                ])->required(),
 
         ]);
-        
     }
 
     public static function table(Table $table): Table
     {
         return $table->columns([
-ImageColumn::make('picture'), 
-TextColumn::make('name'),
-TextColumn::make('price'),
-TextColumn::make('status'),
+            ImageColumn::make('picture'),
+            TextColumn::make('name'),
+            TextColumn::make('price'),
+            TextColumn::make('status'),
 
 
         ]);

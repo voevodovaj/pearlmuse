@@ -18,6 +18,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::post('product/{product}/add_price', [Controllers\ProductController::class, 'postAddPrice']);
     Route::get('product_price/{product_price}/del', [Controllers\ProductController::class, 'getDelPrice']);
+    Route::get('add_product_to_favorite/{product}', [Controllers\FavoriteController::class, 'addProductToFavorite']);
+    Route::get('remove_product_from_favorite/{product}', [Controllers\FavoriteController::class, 'removeProductFromFavorite']);
 });
 
 require __DIR__ . '/auth.php';
@@ -31,8 +33,3 @@ Route::get('product_cookie_del/{product}', [BasketController::class, 'getDelCook
 Route::post('order', [Controllers\OrderController::class, 'postIndex']);
 //всегда последний маршрут
 Route::get('{url}', [Controllers\MaintextController::class, 'getIndex']);
-
-
-
-
-

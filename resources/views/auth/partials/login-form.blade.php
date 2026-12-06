@@ -1,6 +1,6 @@
 <form method="POST" action="{{ route('login') }}">
     @csrf
-
+    <input type="hidden" name="redirect_to" id="login-redirect-to" value="">
     <!-- Email Address -->
     <div>
         <x-input-label for="email" :value="__('Email')" />
@@ -42,9 +42,9 @@
 </form>
 <div class="mt-4 text-center text-sm">
     Don't have an account?
-   <button type="button"
+    <button type="button"
         id="show-register"
         class="underline hover:text-gray-700">
-    Register
-</button>
+        Register
+    </button>
 </div>
