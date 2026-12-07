@@ -110,7 +110,7 @@
 
 
 
-        <a href="#" class="icon-link count-link" aria-label="Basket">
+        <a href="/basket" class="icon-link count-link" aria-label="Basket">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 28 28" stroke-width="1.5"
                 stroke="currentColor" class="icon">
                 <path stroke-linecap="round" stroke-linejoin="round"
