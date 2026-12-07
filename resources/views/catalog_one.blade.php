@@ -46,8 +46,6 @@
   <div class="w-full grid grid-cols-3 gap-2">
     @foreach($products as $product)
 
-    @foreach($products as $product)
-
     @php
     $my_product = null;
 
@@ -144,7 +142,6 @@
 
     @endforeach
 
-    @endforeach
     </a>
 
 
