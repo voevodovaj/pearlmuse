@@ -100,6 +100,15 @@ document.addEventListener('click', async (event) => {
             if (favoriteCard) {
                 favoriteCard.remove();
             }
+
+            // Проверяем, остались ли товары в избранном
+            const favoritesGrid = document.getElementById('favorites-grid');
+            const emptyState = document.getElementById('favorites-empty-state');
+
+            if (favoritesGrid && emptyState && !favoritesGrid.querySelector('[data-favorite-card]')) {
+                favoritesGrid.remove();
+                emptyState.classList.remove('hidden');
+            }
         }
         // Обновляем счетчик избранного
         let favoriteCount = document.getElementById('favorite-count');
