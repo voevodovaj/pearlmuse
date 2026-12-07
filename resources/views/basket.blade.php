@@ -115,7 +115,7 @@
                             Full Name
                         </label>
                         <input type="text" name="username" id="username" placeholder="Full Name"
-                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('username') }}">
+                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('username', auth()->user()->name ?? '') }}">
                         @error('username')
                         <div class="text-red-700">{{$message}}</div>
                         @enderror
@@ -137,7 +137,7 @@
                             Email Address
                         </label>
                         <input type="text" name="email" id="email" placeholder="Enter your email"
-                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('email') }}">
+                            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#a8844d] focus:outline-none" value="{{ old('email', auth()->user()->email ?? '') }}">
                         @error('email')
                         <div class="text-red-700">{{$message}}</div>
                         @enderror
