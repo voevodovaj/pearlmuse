@@ -4,6 +4,33 @@
 @section('content')
 
 <div class="wrapper">
+    <nav class="flex mb-5" aria-label="Breadcrumb">
+        <ol class="inline-flex items-center space-x-1 md:space-x-2">
+
+            {{-- Главная --}}
+            <li class="inline-flex items-center">
+                <a href="/" class="text-gray-700 hover:text-gray-900 text-sm font-medium">
+                    Home
+                </a>
+            </li>
+
+            {{-- Разделитель --}}
+            <li>
+                <span class="text-gray-400 mx-1">›</span>
+            </li>
+
+            {{-- Избранное --}}
+            <li class="inline-flex items-center">
+                <span class="text-gray-500 text-sm font-medium">
+                    Wishlist
+                </span>
+            </li>
+
+        </ol>
+    </nav>
+</div>
+
+<div class="wrapper">
 
     <h1 class="text-3xl font-bold mb-6">My Wishlist</h1>
 
